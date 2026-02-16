@@ -1,0 +1,117 @@
+openapi: 3.0.3
+info:
+  title: Available to Sell
+  version: v0
+servers:
+  - url: ${SERVER_URL}
+#    description: Generated server url
+paths:
+  /v1/cb-holdings:
+    post:
+      parameters:
+        - name: X-Source-Id
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: X-Source-Country
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: X-Source-Date-Time
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: X-Correlation-Id
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: X-Request-Id
+          in: header
+          required: false
+          schema:
+            type: string
+      tags:
+        - Client-holdings-controller
+      operationId: getClientHoldings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HoldingsRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HoldingsResponse'
+components:
+  schemas:
+    HoldingsRequest:
+      type: object
+      properties:
+        portfolioNumber:
+          type: string
+          minLength: 1
+        securityNumber:
+          type: string
+          minLength: 1
+        orderReferences:
+          type: array
+          items:
+            type: string
+        entity:
+          type: string
+          minLength: 1
+       required:
+          - entity
+          - portfolioNumber
+          - securityNumber
+    Metadata:
+      type: object
+      properties:
+        requestParseTime:
+          type: string
+          format: date-time
+        responseParseTime:
+          type: string
+          format: date-time
+        t24Time:
+          type: integer
+          format: int64
+    Record:
+      type: object
+      properties:
+        transactionReference:
+          type: string
+        transactionType:
+          type: string
+        orderReference:
+          type: string
+        nominal:
+          type: number
+        blockedPosition:
+          type: number
+        status:
+          type: string
+    Section:
+      type: object
+      properties:
+        records:
+          type: array
+          items:
+            $ref: '#/components/schemas/Record'
+        metadata:
+          $ref: '#/components/schemas/Metadata'
+    HoldingsResponse:
+      type: object
+      properties:
+        positions:
+          $ref: '#/components/schemas/Section'
+        transactions:
+          $ref: '#/components/schemas/Section'

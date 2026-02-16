@@ -1,0 +1,9 @@
+SELECT
+    orclfilename,
+    recid
+FROM
+    t24.tafj_voc
+WHERE
+    recid IN ( 'FBSS.BOS.SC.OPEN.HOLD.DETS','FBSS.SECURITY.TRANSFER$NAU','FBNK.SECURITY.POSITION','F.BOS.GENERIC.PARAMS')
+ORDER BY
+    recid

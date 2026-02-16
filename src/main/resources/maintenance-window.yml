@@ -1,0 +1,13 @@
+maintenance:
+  windows:
+    - timezone: "Asia/Singapore"
+      startDay: "Saturday"
+      startTime: "17:00:00"
+      endDay: "Sunday"
+      endTime: "06:00:00"
+
+    - timezone: "Asia/Singapore"
+      startDay: "Sunday"
+      startTime: "17:00:00"
+      endTime: "06:00:00"
+      endDay: "Monday"
